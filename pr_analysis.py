@@ -5,6 +5,7 @@
 #     "polars>=1.0",
 #     "altair>=5",
 #     "pyarrow",
+#     "tzdata",
 # ]
 # ///
 
@@ -23,6 +24,9 @@ def _():
     import io
     import urllib.request
     from pathlib import Path
+
+    # The data's timestamps are UTC; the in-browser (Pyodide) build only has time zone data if this is imported.
+    import tzdata  # noqa: F401
 
     # Applies to every chart:
     # * "Save as PNG" (in the ⋯ menu) exports at 1× screen size by default; render at 4×.
